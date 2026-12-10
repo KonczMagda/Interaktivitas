@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ablakok vagy falak</title>
+<meta name="claude:search" content="Interaktív magyar nyelvű tananyag az erőszakmentes kommunikációról (Marshall Rosenberg nyomán), 10. osztályos tanórára. Elmélet és gyakorlatok: megfigyelés, érzés, szükséglet, kérés, empátia, kvízek, mondatépítő és tanári nézet. Világos, ablak-fal motívumú oldal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Elrendezés: egyszerre egy lecke látszik; fent lépéssor és haladásjelző, lent előre/vissza gombok. Ablak = kékeszöld, fal = téglavörös, nap = borostyán. */
+:root{
+  --bg:#F2F8FA;--surface:#FFFFFF;--ink:#12262E;--muted:#4F646C;--line:#D2E1E6;
+  --win:#0B7A85;--win-soft:#D9F0F2;--wall:#BE3F36;--wall-soft:#FBE4E0;--sun:#B8760A;--sun-soft:#FCEFCF;
+  --ok:#17794A;--ok-soft:#DAF2E5;
+  --f-head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--f-body:'Figtree','Segoe UI',system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1A20;--surface:#132830;--ink:#E6F1F3;--muted:#9DB5BC;--line:#24414B;
+  --win:#52C7D1;--win-soft:#123C42;--wall:#F28075;--wall-soft:#41201D;--sun:#F5BE4F;--sun-soft:#3A2E12;
+  --ok:#5BD08F;--ok-soft:#123A27;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1A20;--surface:#132830;--ink:#E6F1F3;--muted:#9DB5BC;--line:#24414B;
+  --win:#52C7D1;--win-soft:#123C42;--wall:#F28075;--wall-soft:#41201D;--sun:#F5BE4F;--sun-soft:#3A2E12;
+  --ok:#5BD08F;--ok-soft:#123A27;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:.6em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* felső sáv */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.top-in{max-width:900px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-family:var(--f-head);font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.score{font-size:.85rem;color:var(--muted)}
+.score b{color:var(--ink)}
+.tbtn{border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 12px;font-size:.85rem}
+.tbtn[aria-pressed=true]{background:var(--sun-soft);border-color:var(--sun);color:var(--ink)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:thin}
+.steps button{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 12px;font-size:.85rem;white-space:nowrap;color:var(--muted)}
+.steps button.done{border-color:var(--win);color:var(--win)}
+.steps button[aria-current=step]{background:var(--win);border-color:var(--win);color:var(--surface);font-weight:700}
+.prog{height:3px;background:var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.prog i{display:block;height:100%;width:0;background:var(--win);transition:width .4s}
+/* leckék */
+section.lesson{padding-block:28px 12px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--win);font-weight:700;margin-bottom:6px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-block:18px}
+.card h3{margin-bottom:6px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.grid>*{min-width:0}
+.note{background:var(--sun-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.src{font-size:.8rem;color:var(--muted)}
+.teach{display:none;background:var(--sun-soft);border:1px dashed var(--sun);border-radius:var(--r);padding:14px 16px;margin-block:18px;font-size:.95rem}
+body.t .teach{display:block}
+.teach b{font-family:var(--f-head)}
+.teach ul{margin:.4em 0 0;padding-left:1.2em}
+.btn{border:0;background:var(--win);color:var(--surface);padding:10px 18px;border-radius:10px;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-block:24px 8px}
+/* fal-ablak váltó */
+.wall{position:relative;border-radius:var(--r);padding:22px;min-height:190px;transition:background .5s,border-color .5s;border:2px solid var(--wall);background:var(--wall-soft);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 28px}
+.wall.open{border-color:var(--win);background-color:var(--win-soft);background-image:none}
+.wall .tag{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wall)}
+.wall.open .tag{color:var(--win)}
+.wall q{display:block;font-family:var(--f-head);font-size:clamp(1.15rem,3vw,1.55rem);margin-top:8px;quotes:"„" "”";line-height:1.25}
+.switch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+/* modell */
+.four{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.four button{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.four button[aria-pressed=true]{border-color:var(--win);background:var(--win-soft)}
+.four .l{font-family:var(--f-head);font-weight:800;font-size:2rem;color:var(--win);line-height:1}
+.four .n{font-weight:700}
+.sent{font-size:1.1rem;line-height:1.9}
+.seg{padding:2px 6px;border-radius:6px;background:var(--line);transition:.2s;cursor:pointer}
+.seg.on{background:var(--win);color:var(--surface)}
+.expl{min-height:4.5em}
+/* feladatok */
+.q{border-top:1px solid var(--line);padding-block:14px}
+.q:first-child{border-top:0}
+.q .t{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--win)}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opts button.wrong{background:var(--wall-soft);border-color:var(--wall)}
+.opts.col{flex-direction:column}
+.fb{margin-top:8px;font-size:.93rem;color:var(--muted);min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--wall)}
+.res{font-weight:700;margin-top:10px}
+/* chipek */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 13px;font-size:.95rem}
+.chip.sel{background:var(--win);border-color:var(--win);color:var(--surface)}
+.chip.m{background:var(--win-soft);border-color:var(--win)}
+.chip.dim{opacity:.35}
+.line{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.flip{perspective:700px;min-height:120px}
+.flip button{width:100%;height:100%;min-height:120px;text-align:left;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px}
+.flip button[aria-pressed=true]{background:var(--win-soft);border-color:var(--win)}
+.flip .h{font-weight:700;font-family:var(--f-head);font-size:1.1rem}
+.flip .b{font-size:.9rem;color:var(--muted);margin-top:4px}
+textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+label{font-weight:600;font-size:.9rem;display:block;margin:10px 0 4px}
+.out{background:var(--win-soft);border-radius:12px;padding:14px;font-size:1.05rem;min-height:3em}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--win-soft)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="top"><div class="top-in">
+  <div class="bar">
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="3" fill="none" stroke="var(--win)" stroke-width="2.4"/><path d="M13 2v22M2 13h22" stroke="var(--win)" stroke-width="2"/><rect x="14.4" y="3.4" width="8.2" height="8.2" fill="var(--sun)"/></svg>Ablakok vagy falak</div>
+    <div class="bar"><span class="score">Pontszám: <b id="sc">0</b> / <span id="mx">0</span></span><button class="tbtn" id="tt" aria-pressed="false">Tanári nézet</button></div>
+  </div>
+  <nav class="steps" id="steps" aria-label="Lépések"></nav>
+</div><div class="prog"><i id="pg"></i></div></div>
+
+<main class="wrap" id="main">
+
+<section class="lesson" id="s-nyito" data-title="Ablak vagy fal?">
+  <div class="eyebrow">Marshall B. Rosenberg: Erőszakmentes kommunikáció</div>
+  <h2>A szavak ablakok vagy falak</h2>
+  <p class="lead">Ugyanazt a dolgot mondhatod úgy, hogy a másik bezárkózik, és úgy is, hogy meghallgat. Ma megtanuljuk, hogyan.</p>
+  <div class="card">
+    <h3>Próbáld ki: nyisd ki az ablakot!</h3>
+    <div class="wall" id="wall"><div class="tag" id="wtag">Fal</div><q id="wq"></q></div>
+    <div class="switch"><button class="btn" id="wbtn">Nyisd ki az ablakot</button><button class="btn ghost" id="wnext">Másik példa</button><span class="src" id="wcnt"></span></div>
+    <p class="fb" id="wfb"></p>
+  </div>
+  <div class="card">
+    <h3>Mi az erőszakmentes kommunikáció (EMK)?</h3>
+    <p>Rosenberg szerint természetes vágyunk, hogy örömmel adjunk és kapjunk egymásnak. Az EMK olyan beszéd- és figyelésmód, amely ezt a természetes együttérzést hozza elő, még nehéz helyzetben is.</p>
+    <p>Az „erőszakmentes” szót Gandhi értelmében használja: arra az állapotra utal, amikor az erőszak elhagyja a szívet. Ezért hívják együttérző kommunikációnak is, a tréningeken pedig „zsiráfbeszédnek”.</p>
+    <p class="note">Az EMK két része: <b>őszintén kifejezni magunkat</b> és <b>empátiával meghallgatni a másikat</b>. Mindkettőhöz ugyanaz a négy dolog kell, ezt nézzük meg a következő lépésben.</p>
+  </div>
+  <div class="teach"><b>Tanári nézet · 5 perc.</b> Vetítsd ki, olvassák fel a „fal” mondatot. Kérdések: Mit tennél, ha neked mondanák? Hol érzed a testedben? Utána nyissátok ki az ablakot, és hasonlítsátok össze a reakciót.</div>
+</section>
+
+<section class="lesson" id="s-modell" data-title="A négy lépés">
+  <div class="eyebrow">Elmélet</div>
+  <h2>A négy lépés: M · É · Sz · K</h2>
+  <p class="lead">Az EMK-ban figyelmünket négy dologra irányítjuk. Kattints a kártyákra, és nézd meg, melyik mondatrész melyik lépés.</p>
+  <div class="card">
+    <div class="four" id="four"></div>
+    <p class="sent" id="sent"></p>
+    <p class="expl" id="expl"></p>
+  </div>
+  <div class="card">
+    <h3>Gyakorlat: állítsd sorba a mondatot</h3>
+    <p>Kattints a mondatrészekre a helyes sorrendben: megfigyelés, érzés, szükséglet, kérés. Rossz kattintás után a rész visszakerül.</p>
+    <div class="line" id="ord-line" aria-live="polite"></div>
+    <div class="chips" id="ord-pool"></div>
+    <p class="fb" id="ord-fb"></p>
+    <button class="btn ghost" id="ord-reset">Újra</button>
+  </div>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Beszéljétek meg: a négy lépés nem varázsmondat. Rosenberg hangsúlyozza, hogy az lényeg a tudatosság, nem a szavak. Kérd meg a párokat, hogy mondják el saját szavaikkal, ne a sablont.</div>
+</section>
+
+<section class="lesson" id="s-falak" data-title="Falak">
+  <div class="eyebrow">Mi épít falat?</div>
+  <h2>Életidegen kommunikáció</h2>
+  <p class="lead">Rosenberg így nevezi azokat a beszédmódokat, amelyek elválasztanak az érzéseinktől és a másiktól.</p>
+  <div class="grid" id="walls"></div>
+  <div class="card">
+    <h3>Gyakorlat: milyen fal ez?</h3>
+    <div id="ex-wall"></div><div class="res" id="r-wall"></div>
+  </div>
+  <p class="note"><b>Különbség:</b> az értékítélet (fontos nekem az őszinteség) a saját értékeinket mondja ki. A morális ítélet (aki hazudik, az gonosz) másokat minősít, ha nem az értékeink szerint élnek.</p>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Kérdés: melyik fajtát hallod leggyakrabban otthon, az iskolában, a közösségi médiában? Melyiket mondod te?</div>
+</section>
+
+<section class="lesson" id="s-megf" data-title="Megfigyelés">
+  <div class="eyebrow">1. lépés</div>
+  <h2>Megfigyelés ítélkezés nélkül</h2>
+  <p class="lead">Amit egy kamera is rögzíthetne, az megfigyelés. Ami minősít, az értékelés. Ha összekeverjük, a másik kritikát hall.</p>
+  <div class="card scroll"><table>
+    <tr><th>Mi változik?</th><th>Értékelés</th><th>Megfigyelés</th></tr>
+    <tr><td>Minősítés helyett tény</td><td>Réka önző.</td><td>Az utolsó három alkalommal nem szólt, mielőtt elvette a töltőmet.</td></tr>
+    <tr><td>„Mindig”, „soha” helyett számok</td><td>Te mindig késel!</td><td>A múlt héten kétszer késtél tíz percet.</td></tr>
+    <tr><td>Képesség helyett konkrét eredmény</td><td>Ő rossz focista.</td><td>Az utóbbi 20 meccsen egyetlen gólt sem lőtt.</td></tr>
+  </table></div>
+  <div class="card"><h3>1. feladat: megfigyelés vagy értékelés?</h3><div id="ex-obs"></div><div class="res" id="r-obs"></div></div>
+  <div class="card"><h3>2. feladat: melyik a megfigyelés?</h3><div id="ex-obs2"></div><div class="res" id="r-obs2"></div></div>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Kérdés: mi történik, ha a „mindig” szó a mondatban van? Rosenberg szerint túlzásra a másik többnyire védekezéssel válaszol, nem együttműködéssel.</div>
+</section>
+
+<section class="lesson" id="s-erz" data-title="Érzések">
+  <div class="eyebrow">2. lépés</div>
+  <h2>Érzések: mit érzek valójában?</h2>
+  <p class="lead">Sokan többféle embert meg tudnak nevezni, mint ahány érzést. Pedig a pontos szó segít, hogy a másik megértsen.</p>
+  <div class="card">
+    <h3>Érzés vagy vélemény?</h3>
+    <p>Ha az „úgy érzem” után ott a „hogy” vagy a „mintha”, az többnyire vélemény, nem érzés. Rosenberg példája: „Úgy érzem, nem helyénvaló ilyen hangosan zenét hallgatni” egy vélemény. Az érzés ez lenne: „Ideges vagyok.”</p>
+    <p class="note">Ilyen mondatok is gyakran ítéletek: „úgy érzem, falnak beszélek”. A másik ezt kritikának hallja, nem arra figyel, mit érzel.</p>
+    <div id="ex-fe"></div><div class="res" id="r-fe"></div>
+  </div>
+  <div class="card">
+    <h3>Érzésszótár</h3>
+    <p>Mit érzel, ha a szükségleted <b>teljesül</b>, és mit, ha <b>nem</b>? Válts a két lista között, és jelöld meg, mit érzel most.</p>
+    <div class="switch"><button class="btn" id="fe-a" aria-pressed="true">Teljesült szükséglet</button><button class="btn ghost" id="fe-b" aria-pressed="false">Nem teljesült szükséglet</button></div>
+    <div class="chips" id="feel" style="margin-top:12px"></div>
+    <p class="fb" id="feel-fb">Kattints egy szóra: ez most a tiéd a gyakorlathoz.</p>
+    <p class="src">A szavak a könyv érzéslistájából valók.</p>
+  </div>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Kör: mindenki választ egy szót a szótárból az aznapi hangulatára, indoklás nélkül. Utána kiegészítheted kérdéssel: honnan tudod, hogy ez érzés, nem vélemény?</div>
+</section>
+
+<section class="lesson" id="s-szuk" data-title="Szükségletek">
+  <div class="eyebrow">3. lépés</div>
+  <h2>Szükségletek: mi van az érzés mögött?</h2>
+  <p class="lead">A másik tettei kiválthatnak bennünk érzést, de nem ők okozzák. Az érzésünk attól függ, hogyan fogadjuk, és mire van szükségünk.</p>
+  <div class="card">
+    <h3>Négyféle válasz egy kellemetlen üzenetre</h3>
+    <p>A barátod azt mondja: „Soha nem érsz rá, ha szükségem van rád!” Kattints a válaszra, és nézd meg a típusát.</p>
+    <div class="opts col" id="four-r"></div>
+    <p class="fb" id="four-fb"></p>
+  </div>
+  <div class="card">
+    <h3>Alapvető emberi szükségletek</h3>
+    <p>Kattints egy kártyára, és nézd meg, mit tartalmaz. Rosenberg listájából.</p>
+    <div class="grid" id="needs"></div>
+  </div>
+  <div class="card"><h3>Gyakorlat: mi a szükséglet a kritika mögött?</h3><div id="ex-need"></div><div class="res" id="r-need"></div></div>
+  <div class="note">Rosenberg szerint minden kritika mögött kimondatlan szükséglet van. Ha ezt mondjuk ki, nagyobb az esély, hogy megkapjuk, amire vágyunk.</div>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Ellenőrző kérdés: miért nem a másik „okozza” az érzésemet? Példa: két diák ugyanazt a rossz jegyet kapja, az egyik dühös, a másik megkönnyebbült.</div>
+</section>
+
+<section class="lesson" id="s-keres" data-title="Kérés">
+  <div class="eyebrow">4. lépés</div>
+  <h2>Olyat kérni, ami gazdagítja az életet</h2>
+  <p class="lead">A kérés konkrét cselekvésre szól, és azt mondja, mit szeretnénk, nem azt, mit ne csináljon a másik.</p>
+  <div class="grid">
+    <div class="card"><h3>Pozitív</h3><p>Azt mondd, mit kérsz, ne azt, mit ne tegyen.</p></div>
+    <div class="card"><h3>Konkrét</h3><p>Pontosan mi, mikor, hányszor. A „légy tisztelettudóbb” még nem kérés.</p></div>
+    <div class="card"><h3>Nem követelés</h3><p>Kérés akkor, ha a „nem” válasz után megértéssel fordulsz a másik felé, nem büntetéssel.</p></div>
+  </div>
+  <div class="card"><h3>Gyakorlat: melyik a világos kérés?</h3><div id="ex-req"></div><div class="res" id="r-req"></div></div>
+  <div class="card">
+    <h3>Kérés vagy követelés?</h3>
+    <p>Rosenberg tesztje: nézd meg, mit teszel, ha a másik nemet mond. Kövesd a párbeszédet:</p>
+    <div id="ex-dem"></div><div class="res" id="r-dem"></div>
+  </div>
+  <div class="teach"><b>Tanári nézet · 8 perc.</b> Kérdés: amikor valaki nemet mond, szoktál érvelni, hibáztatni, vagy rákérdezni, mi a gátja? Mikor volt neked „követelés” egy kérés?</div>
+</section>
+
+<section class="lesson" id="s-emp" data-title="Empátia">
+  <div class="eyebrow">A másik oldal</div>
+  <h2>Empátia: meghallani a másikat</h2>
+  <p class="lead">Az EMK második fele a figyelés: nem tanács, nem vigasz, hanem jelenlét a másik érzéseivel és szükségleteivel.</p>
+  <div class="card">
+    <h3>Három szokás, ami elzárja az utat</h3>
+    <div class="chips"><span class="chip">Tanács: „Szerintem tedd ezt.”</span><span class="chip">Vigasztalás: „Nem is akkora gond.”</span><span class="chip">Elemzés: „Azért van, mert…”</span></div>
+    <p>Az empátia ehelyett azt kérdezi: <b>Te most azért érzed így, mert arra van szükséged, hogy…?</b> Rosenberg szerint a kérdező hang fontos: nem kijelentünk, hanem rákérdezünk.</p>
+  </div>
+  <div class="card"><h3>Gyakorlat: melyik a jó visszatükrözés?</h3><div id="ex-emp"></div><div class="res" id="r-emp"></div></div>
+  <div class="note">Honnan tudod, hogy elég volt? Ha a másik megkönnyebbül, vagy elhallgat, és a beszéde véget ér.</div>
+  <div class="teach"><b>Tanári nézet · 10 perc.</b> Pármunka: egyikük 1 percig mesél egy kisebb bosszúságról, a másik csak visszatükröz (érzés + szükséglet), tanács nélkül. Csere. Utána: mi volt nehéz?</div>
+</section>
+
+<section class="lesson" id="s-ossz" data-title="Összerakjuk">
+  <div class="eyebrow">Összegzés</div>
+  <h2>Építs saját ablakot!</h2>
+  <p class="lead">Válassz helyzetet, és töltsd ki a négy lépést. A mondat élőben összeáll alatta.</p>
+  <div class="card">
+    <label for="scn">Helyzet</label><select id="scn"></select>
+    <p class="note" id="scn-h"></p>
+    <label for="b-m">Megfigyelés (mit látok, hallok, konkrétan?)</label><textarea id="b-m" rows="2"></textarea>
+    <label for="b-e">Érzés (mit érzek?)</label><textarea id="b-e" rows="1"></textarea>
+    <label for="b-s">Szükséglet (mire van szükségem?)</label><textarea id="b-s" rows="1"></textarea>
+    <label for="b-k">Kérés (konkrétan mit kérek?)</label><textarea id="b-k" rows="2"></textarea>
+    <h3 style="margin-top:14px">A mondatod</h3>
+    <div class="out" id="b-out"></div>
+    <div class="switch"><button class="btn ghost" id="b-ex">Mutass mintát</button><button class="btn ghost" id="b-cp">Másolás</button></div>
+    <p class="fb" id="b-fb"></p>
+  </div>
+  <div class="card">
+    <h3>Eredményed</h3>
+    <div id="final"></div>
+  </div>
+  <div class="card">
+    <h3>Zárókérdések beszélgetéshez</h3>
+    <ul><li>Melyik lépés megy a legkönnyebben, melyik a legnehezebben?</li><li>Kivel, melyik helyzetben próbálnád ki még ma?</li><li>Mit jelent számodra, hogy „szívből adni”?</li></ul>
+  </div>
+  <div class="teach"><b>Tanári nézet · óraterv (45 perc).</b>
+    <ul><li>Nyitó ablak-fal váltó: 5 perc</li><li>Négy lépés + sorba rendezés: 8 perc</li><li>Falak, megfigyelés: 12 perc</li><li>Érzések, szükségletek: 10 perc</li><li>Kérés, empátia pármunka: 10 perc (a többi lépés házi feladat vagy következő óra)</li></ul>
+    <p>Értékelés: a pontszám csak visszajelzés a diáknak. A mondatépítőt kérd el füzetbe is, és kérd, hogy valós, de kis súlyú helyzettel dolgozzanak.</p></div>
+  <p class="src">Forrás: Marshall B. Rosenberg: A szavak ablakok vagy falak. Erőszakmentes kommunikáció. A példamondatok és feladatok oktatási célra készültek a könyv gondolatai nyomán.</p>
+</section>
+
+</main>
+<div class="wrap"><div class="nav"><button class="btn ghost" id="prev">← Előző</button><button class="btn" id="next">Következő →</button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var S={}, MX=0, SC=0; // pontok
+function upd(){$("sc").textContent=SC;$("mx").textContent=MX}
+
+/* ---------- általános feladatmotor ---------- */
+// items: {t, o:[opciók], a:index, f:magyarázat}
+function quiz(box,res,id,items,cls){
+  var host=$(box);S[id]={g:0,n:items.length,d:0};MX+=items.length;
+  items.forEach(function(it){
+    var q=el("div","q"),t=el("div","t",it.t),o=el("div","opts"+(cls?" "+cls:"")),fb=el("div","fb");
+    it.o.forEach(function(txt,i){
+      var b=el("button","",txt);
+      b.onclick=function(){
+        if(q.dataset.d)return;q.dataset.d=1;S[id].d++;
+        var ok=i===it.a;
+        if(ok){S[id].g++;SC++;b.classList.add("right")}else{b.classList.add("wrong");o.children[it.a].classList.add("right")}
+        Array.prototype.forEach.call(o.children,function(x){x.disabled=true});
+        fb.className="fb "+(ok?"ok":"no");fb.textContent=(ok?"Jó! ":"Nem egészen. ")+it.f;
+        upd();var r=$(res);if(S[id].d===S[id].n)r.textContent="Eredmény: "+S[id].g+" / "+S[id].n;
+        if(window.__mark)window.__mark();
+      };o.appendChild(b)});
+    q.appendChild(t);q.appendChild(o);q.appendChild(fb);host.appendChild(q)});
+}
+var YN2=["Megfigyelés","Értékelés"];
+
+/* ---------- 1. nyitó: fal -> ablak ---------- */
+var pairs=[
+ ["Már megint elkéstél, mindig ilyen megbízhatatlan vagy!","Ma húsz percet vártam a bejáratnál, és ideges lettem, mert fontos nekem, hogy számíthassak rád. Szólnál legközelebb, ha késni fogsz?"],
+ ["Te sosem hallgatsz meg!","Amikor beszéltem, és közben a telefonodat nézted, elszomorodtam, mert szeretném, ha figyelnél rám. Letennéd a telefont, amíg elmondom?"],
+ ["Csoportmunkában te vagy a leglustább!","A közös anyagban a te részed még üres, és aggódom a határidő miatt, mert fontos nekem a megbízhatóság. Meg tudnád mondani, mikorra készül el?"],
+ ["Már megint csak magadra gondolsz!","Amikor azt hallom, hogy nem jössz át, csalódott vagyok, mert szívesen töltenék veled időt. Lenne kedved holnap találkozni?"]
+];
+var wi=0,wopen=false;
+function wallShow(){$("wq").textContent=pairs[wi][wopen?1:0];$("wall").classList.toggle("open",wopen);$("wtag").textContent=wopen?"Ablak":"Fal";
+  $("wbtn").textContent=wopen?"Vissza a falhoz":"Nyisd ki az ablakot";$("wcnt").textContent=(wi+1)+" / "+pairs.length;
+  $("wfb").textContent=wopen?"Mi változott? Keresd meg: mit látok, mit érzek, mire van szükségem, mit kérek.":"Mit hallana ebből a másik? Védekezne vagy meghallgatna?"}
+$("wbtn").onclick=function(){wopen=!wopen;wallShow()};
+$("wnext").onclick=function(){wi=(wi+1)%pairs.length;wopen=false;wallShow()};
+wallShow();
+
+/* ---------- 2. a négy lépés ---------- */
+var steps4=[
+ ["M","Megfigyelés","Mi történik? Konkrétan, ítélet nélkül.","Amikor azt látom, hogy este tizenegykor 40 üzenet van a dolgozat előtti csoportchatben"],
+ ["É","Érzés","Mit érzek ettől? Egy érzést nevezek meg, nem véleményt.","kimerült és ideges vagyok"],
+ ["Sz","Szükséglet","Mire van szükségem, ami ezt az érzést okozza?","mert nyugalomra van szükségem a tanuláshoz"],
+ ["K","Kérés","Mit kérek konkrétan, hogy az életem jobb legyen? A másik szabadon igent vagy nemet mondhat.","Lenne kedved 21 óra után némítani a csoportot?"]
+];
+var cur=0;
+function four(){
+  var f=$("four");f.innerHTML="";
+  steps4.forEach(function(s,i){var b=el("button","","<div class=l>"+s[0]+"</div><div class=n>"+s[1]+"</div>");b.setAttribute("aria-pressed",i===cur);b.onclick=function(){cur=i;four()};f.appendChild(b)});
+  var sn=$("sent");sn.innerHTML="";
+  steps4.forEach(function(s,i){var sp=el("span","seg"+(i===cur?" on":""),s[3]+(i<3?", ":""));sp.onclick=function(){cur=i;four()};sn.appendChild(sp);sn.appendChild(document.createTextNode(" "))});
+  $("expl").innerHTML="<b>"+steps4[cur][1]+":</b> "+steps4[cur][2];
+}
+four();
+// sorbarendezés
+var ord=[["Amikor azt látom, hogy a próbán harmadszor érkezel késve",0],["csalódott vagyok",1],["mert fontos nekem, hogy együtt kezdjük el a munkát",2],["Eljönnél legközelebb időben, tíz perccel kezdés előtt?",3]];
+var picked=[];
+function ordDraw(){
+  var line=$("ord-line"),pool=$("ord-pool");line.innerHTML="";pool.innerHTML="";
+  picked.forEach(function(i){line.appendChild(el("span","chip m",ord[i][0]))});
+  var sh=[2,0,3,1];
+  sh.forEach(function(i){if(picked.indexOf(i)>-1)return;var c=el("button","chip",ord[i][0]);
+    c.onclick=function(){
+      if(i===picked.length){picked.push(i);$("ord-fb").className="fb ok";$("ord-fb").textContent=picked.length<4?"Jó, folytasd!":"Kész! Megfigyelés, érzés, szükséglet, kérés.";
+        if(picked.length===4&&!S.ord){S.ord={g:1,n:1,d:1};MX++;SC++;upd();if(window.__mark)window.__mark()}}
+      else{$("ord-fb").className="fb no";$("ord-fb").textContent="Még nem ez jön. Melyik rész a megfigyelés?"}
+      ordDraw()};pool.appendChild(c)});
+}
+$("ord-reset").onclick=function(){picked=[];$("ord-fb").textContent="";ordDraw()};ordDraw();
+
+/* ---------- 3. falak ---------- */
+var wallTypes=[
+ ["Morális ítélet","Ki jó, ki rossz, ki mit érdemel.","„Aki hazudik, az gonosz.”"],
+ ["Összehasonlítás","Másokhoz mérjük magunkat vagy a másikat.","„Dóra mindig pontos, te meg nem.”"],
+ ["Felelősség tagadása","Mások tettére, szabályra, „muszájra” hivatkozunk.","„Azért tettem, mert mindenki így csinálta.”"],
+ ["Követelés","Büntetéssel vagy hibáztatással fenyegető „kéréseink”.","„Tedd meg, különben nem mehetsz el!”"]
+];
+var wg=$("walls");wallTypes.forEach(function(w){wg.appendChild(el("div","card","<h3>"+w[0]+"</h3><p>"+w[1]+"</p><p class=src>"+w[2]+"</p>"))});
+var WN=["Morális ítélet","Összehasonlítás","Felelősség tagadása","Követelés"];
+quiz("ex-wall","r-wall","wall",[
+ {t:"„Aki csalással szerez jegyet, az szemét.”",o:WN,a:0,f:"Másokat minősít, ha nem az értékeink szerint tesznek."},
+ {t:"„Miért nem tudsz olyan jó lenni matekból, mint a bátyád?”",o:WN,a:1,f:"A másikat egy harmadik emberhez méri."},
+ {t:"„Bocs, hogy bunkó voltam, de a többiek is nevettek.”",o:WN,a:2,f:"Mások tettére hivatkozik, így elveszi a saját felelősséget."},
+ {t:"„Hozd rendbe a szobádat, különben nincs telefon!”",o:WN,a:3,f:"Büntetéssel fenyeget, ez követelés, nem kérés."},
+ {t:"„Azért kezdtem el vapelni, mert a barátaim is csinálták.”",o:WN,a:2,f:"Rosenberg szerint ez a felelősség tagadása: a tettemet másra fogom."},
+ {t:"„Nézd meg Zsófit, ő mindig szépen ír, te meg csúnyán.”",o:WN,a:1,f:"Összehasonlítás, ráadásul minősít is."},
+ {t:"„Megérdemli, hogy kiközösítsék, hiszen mit tett!”",o:WN,a:0,f:"A „megérdemli” szó a „ki mit érdemel” gondolkodás jele, ez morális ítélet."},
+ {t:"„Ha egy órán belül nem válaszolsz, kitörlöm a számodat.”",o:WN,a:3,f:"Fenyegetés, nem kérés."}
+]);
+/* ---------- 4. megfigyelés ---------- */
+quiz("ex-obs","r-obs","obs",[
+ {t:"Dani lusta.",o:YN2,a:1,f:"Minősítés, kamerával nem látható."},
+ {t:"Dani a héten háromszor adta le késve a leckét.",o:YN2,a:0,f:"Szám és időpont van benne, megfigyelés."},
+ {t:"Te mindig késel!",o:YN2,a:1,f:"A „mindig” túlzás, ezért értékelés."},
+ {t:"A múlt héten kétszer érkeztél tíz percet késve.",o:YN2,a:0,f:"Konkrét és ellenőrizhető."},
+ {t:"Réka nagyon önző.",o:YN2,a:1,f:"Tulajdonságot minősít."},
+ {t:"A tanár az órán háromszor szólt rám, Bencének egyszer sem.",o:YN2,a:0,f:"Tény, amit meg lehet számolni."},
+ {t:"A tanár igazságtalan.",o:YN2,a:1,f:"Ítélet. Az igazságtalanságot mi magunk minősítjük."},
+ {t:"Az utóbbi 20 meccsen Béla egy gólt sem lőtt.",o:YN2,a:0,f:"Rosenberg példájának megfelelő megfigyelés."}
+]);
+quiz("ex-obs2","r-obs2","obs2",[
+ {t:"Átírni: „Te sosem figyelsz rám!”",o:["Az elmúlt percben kétszer a telefonodra néztél, miközben beszéltem.","Egyszerűen figyelmetlen vagy.","Biztos nem érdekel, amit mondok."],a:0,f:"Csak azt mondja, ami látható, a következtetés nélkül."},
+ {t:"Átírni: „A csoportmunkád gyenge volt.”",o:["Rossz munkát végeztél.","A prezentációd három diából állt, és nem volt benne forrás.","Nem is próbálkoztál."],a:1,f:"Konkrét, megszámolható tények."},
+ {t:"Átírni: „Anya mindig kiabál.”",o:["Anya hisztis.","Anya nem bírja türtőztetni magát.","Tegnap este a konyhában felemelte a hangját, amikor az edényekről beszélt."],a:2,f:"Időponthoz és helyhez kötött leírás."}
+],"col");
+window.__qz=quiz;window.__el=el;window.__S=S;window.__upd=upd;window.__$=$;
+window.__fn={upd:upd,getMX:function(){return MX},getSC:function(){return SC}};
+})();
+</script>
+<script>
+(function(){
+var $=window.__$,el=window.__el,quiz=window.__qz,S=window.__S,F=window.__fn;
+
+/* ---------- 5. érzések ---------- */
+var FE=["Érzés","Vélemény vagy ítélet"];
+quiz("ex-fe","r-fe","fe",[
+ {t:"„Szomorú vagyok.”",o:FE,a:0,f:"Egy érzést nevez meg."},
+ {t:"„Úgy érzem, hogy nem tisztelsz engem.”",o:FE,a:1,f:"A „hogy” után vélemény következik a másikról."},
+ {t:"„Ideges vagyok a dolgozat miatt.”",o:FE,a:0,f:"Saját állapotról szól."},
+ {t:"„Úgy érzem, mintha falnak beszélnék.”",o:FE,a:1,f:"Hasonlat és ítélet, a másik ezt kritikának hallja."},
+ {t:"„Megkönnyebbültem.”",o:FE,a:0,f:"Érzés."},
+ {t:"„Úgy érzem, kihasználtok.”",o:FE,a:1,f:"A „kihasznált” a másik tettére adott értelmezés, nem érzés. Mögötte talán fáradtság vagy csalódottság van."},
+ {t:"„Csalódott vagyok.”",o:FE,a:0,f:"Érzés."},
+ {t:"„Úgy érzem, hogy ez igazságtalan.”",o:FE,a:1,f:"Vélemény. Az érzés lehet pl. düh vagy szomorúság."}
+],"");
+var met=["békés","boldog","büszke","derűs","elégedett","élénk","felvillanyozott","hálás","higgadt","inspirált","jókedvű","kedves","kiegyensúlyozott","kipihent","lelkes","megbékélt","megkönnyebbült","meghatódott","nyugodt","optimista","örömteli","remek","szabad","szeretetteljes","vidám"];
+var unmet=["csalódott","feszült","frusztrált","haragos","ideges","ijedt","ingerült","kedvetlen","kiábrándult","kimerült","lehangolt","letört","magányos","rémült","szomorú","szorongó","tanácstalan","tehetetlen","türelmetlen","unott","üres","vigasztalan","zaklatott","zavarodott"];
+function chips(list){var h=$("feel");h.innerHTML="";list.forEach(function(w){var c=el("button","chip",w);c.onclick=function(){
+  Array.prototype.forEach.call(h.children,function(x){x.classList.remove("sel")});c.classList.add("sel");
+  $("feel-fb").textContent="Most ezt választottad: „"+w+"”. Mondd ki így: „"+w.charAt(0).toUpperCase()+w.slice(1)+" vagyok.”"};h.appendChild(c)})}
+function tab(a){$("fe-a").setAttribute("aria-pressed",a);$("fe-b").setAttribute("aria-pressed",!a);
+  $("fe-a").className=a?"btn":"btn ghost";$("fe-b").className=a?"btn ghost":"btn";chips(a?met:unmet)}
+$("fe-a").onclick=function(){tab(true)};$("fe-b").onclick=function(){tab(false)};tab(true);
+
+/* ---------- 6. szükségletek ---------- */
+var fr=[
+ ["Igazad van, tényleg önző vagyok.","Önmagunkat hibáztatjuk","Elfogadjuk a kritikát, és közben bűntudat és szégyen felé sodródunk."],
+ ["Nem igaz! Te vagy az, aki mindig csak panaszkodik.","Másokat hibáztatunk","Visszatámadunk. Így a beszélgetés vitává válik."],
+ ["Amikor ezt hallom, megsértődöm, mert szeretném, ha látnád, mennyit teszek érted.","Saját érzéseinket és szükségleteinket érzékeljük","Én-üzenet: kimondjuk, mit érzünk és mire van szükségünk. Ez az EMK harmadik útja."],
+ ["Magadra maradtál, mert szeretnéd, hogy számíthass rám?","Mások érzéseit és szükségleteit érzékeljük","Empátia: a másik mondata mögé nézünk. Ez a negyedik út."]
+];
+var box=$("four-r");fr.forEach(function(x,i){var b=el("button","",x[0]);b.onclick=function(){
+  Array.prototype.forEach.call(box.children,function(c){c.classList.remove("right","wrong")});
+  b.classList.add(i>=2?"right":"wrong");$("four-fb").className="fb "+(i>=2?"ok":"no");
+  $("four-fb").textContent=x[1]+": "+x[2]};box.appendChild(b)});
+var needs=[
+ ["Autonómia","álmaink, céljaink, értékeink és az oda vezető út megválasztása"],
+ ["Fizikai gondoskodás","étel, víz, levegő, hajlék, pihenés, mozgás, érintés, védelem"],
+ ["Integritás","hitelesség, kreativitás, értelem, önbecsülés"],
+ ["Játék","öröm, nevetés, szórakozás"],
+ ["Lelki közösség","béke, harmónia, ihlet, rend, szépség"],
+ ["Kölcsönös függőség","bizalom, elfogadás, elismerés, empátia, figyelmesség, közelség, megértés, őszinteség, szeretet, támogatás, tisztelet"],
+ ["Megemlékezés, ünneplés","a veszteségek gyászolása és az élet, az álmok teljesülésének megünneplése"]
+];
+var ng=$("needs");needs.forEach(function(n){var d=el("div","flip"),b=el("button","","<div class=h>"+n[0]+"</div><div class=b>Kattints a részletekért</div>");
+  b.setAttribute("aria-pressed","false");b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".b").textContent=on?n[1]:"Kattints a részletekért"};
+  d.appendChild(b);ng.appendChild(d)});
+quiz("ex-need","r-need","need",[
+ {t:"„Már megint a telefonodat nyomkodod, amíg beszélek!”",o:["Figyelem és megértés","Pihenés","Autonómia","Szépség"],a:0,f:"A kritika mögött az a szükséglet van, hogy meghallgassanak."},
+ {t:"„Zajos a szobád, nem lehet itt tanulni!”",o:["Elismerés","Béke és nyugalom","Játék","Testmozgás"],a:1,f:"A tanuláshoz nyugalomra van szükség."},
+ {t:"„Nem hagytok soha dönteni semmiről!”",o:["Rend","Autonómia","Étel","Gyász"],a:1,f:"A saját döntések szabadsága az autonómiához tartozik."},
+ {t:"„Senki nem köszönte meg, hogy segítettem!”",o:["Elismerés","Védelem","Hajlék","Szabadság"],a:0,f:"A hála és az elismerés a kölcsönös függőség körébe tartozik."}
+],"");
+
+/* ---------- 7. kérés ---------- */
+quiz("ex-req","r-req","req",[
+ {t:"A hangos zene miatt nem tudsz tanulni. Melyik a világos kérés?",o:["Ne légy már ilyen önző!","Halkítsd le a zenét 22 óra után, kérlek.","Legyél tekintettel másokra."],a:1,f:"Konkrét, pozitív, és megmondja, mit tegyen a másik."},
+ {t:"A csoportmunkában a társad nem teljesítette a részét.",o:["Dolgozz végre rendesen!","Ne hagyj cserben.","Elküldenéd a részedet csütörtök estig a közös mappába?"],a:2,f:"Pontos, megvalósítható cselekvés, nem általános elvárás."},
+ {t:"Szeretnél időt tölteni a barátoddal.",o:["Légy őszintébb velem.","Beszélnél velem tíz percet ma délután a büfé előtt?","Ne légy ilyen hideg."],a:1,f:"Hely, idő, konkrét cselekvés."},
+ {t:"Azt szeretnéd, hogy ne csipkelődjön veled. Melyik mondja meg, mit kérsz?",o:["Ne nevess ki!","Kérlek, kérdezz rá, ha valamit furcsának találsz, ahelyett, hogy megjegyzést teszel."],a:1,f:"A pozitív kérés azt mondja, mit tegyen a másik, nem azt, mit ne."}
+],"col");
+quiz("ex-dem","r-dem","dem",[
+ {t:"János: „Egyedül érzem magam, átjössz ma este?” Júlia: „Nagyon fáradt vagyok.” János válasza: „Már megint csak magadra gondolsz!”",o:["Kérés","Követelés"],a:1,f:"Hibáztat, így a nem válaszra büntetéssel felel."},
+ {t:"János ugyanerre: „Értem, kimerültél. Szeretnél inkább pihenni, és holnap beszélünk?”",o:["Kérés","Követelés"],a:0,f:"Megérti a másik szükségletét, és szabadon hagyja a választ."},
+ {t:"János ugyanerre: „Ha igazán szeretnél, eljönnél.”",o:["Kérés","Követelés"],a:1,f:"Bűntudatot kelt, a nemet visszautasításként értelmezi."},
+ {t:"János ugyanerre: „Mi az, ami most a legjobban megterhel? Kedved lenne inkább telefonálni?”",o:["Kérés","Követelés"],a:0,f:"Együttérzéssel rákérdez, a másik szabadon dönthet."}
+],"");
+
+/* ---------- 8. empátia ---------- */
+quiz("ex-emp","r-emp","emp",[
+ {t:"Bence: „Az egész osztály előtt kinevettek a prezentáció közben.”",o:["Ne vedd magadra, mindenkivel megesik.","Megaláztnak érzed magad, mert számít neked, hogy komolyan vegyenek?","Szerintem szólj a tanárnak.","Mondtam, hogy gyakorolj többet."],a:1,f:"Érzés és szükséglet, kérdező hangon."},
+ {t:"Lilla: „Már harmadszor nem hívtak meg a csoportos kirándulásra.”",o:["Biztos csak elfelejtették.","Én is kimaradtam már, az még rosszabb volt.","Szomorú vagy, mert szeretnél valahová tartozni?","Ne foglalkozz velük."],a:2,f:"Nem vigasztal, nem hasonlít, hanem a szükségletet nevezi meg."},
+ {t:"Apa: „Soha nem figyelsz arra, amit mondok!”",o:["De igen, figyelek!","Csalódott vagy, mert szeretnéd, ha meghallanám, ami fontos neked?","Ne kiabálj velem.","Te sem figyelsz rám."],a:1,f:"Az üzenet mögötti szükségletre válaszol, nem a mondat tartalmára."}
+],"col");
+
+/* ---------- 9. mondatépítő ---------- */
+var scn=[
+ {n:"Csoportmunka",h:"A társad nem küldte el a saját részét, a határidő holnap.",m:"péntek volt a határidő, és szombat reggelig nem láttam a részedet a közös mappában",e:"aggódom",s:"nekem fontos, hogy számíthassunk egymásra",k:"Elküldenéd vasárnap 18 óráig?"},
+ {n:"Telefon beszélgetés közben",h:"Egy barátod mesélés közben folyamatosan a telefonját nézi.",m:"mesélek, és közben a telefonodat nézed",e:"elszomorodom",s:"szeretném, ha figyelnél rám",k:"Letennéd a telefont, amíg elmondom?"},
+ {n:"Elvett töltő",h:"A testvéred elvette a töltődet, szólás nélkül.",m:"a töltőm nincs a helyén, és nem szóltál, hogy elvetted",e:"ideges vagyok",s:"szükségem van arra, hogy a dolgaimra számíthassak",k:"Szólnál legközelebb, mielőtt elveszed?"},
+ {n:"Éjszakai csoportchat",h:"Dolgozat előtt este tucatnyi üzenetet kapsz a csoportban.",m:"este tizenegykor negyven üzenet van a csoportchatben",e:"fáradt vagyok",s:"nyugalomra van szükségem a tanuláshoz",k:"Lenne kedved 21 óra után némítani a csoportot?"}
+];
+var sel=$("scn");scn.forEach(function(s,i){var o=el("option","",s.n);o.value=i;sel.appendChild(o)});
+function bh(){var s=scn[sel.value];$("scn-h").textContent=s.h;draw()}
+function draw(){var m=$("b-m").value.trim()||"…(megfigyelés)",e=$("b-e").value.trim()||"…(érzés)",s=$("b-s").value.trim()||"…(szükséglet)",k=$("b-k").value.trim()||"…(kérés)";
+  var m2=m.replace(/^Amikor\s+/i,"");$("b-out").textContent="Amikor "+m2+", "+e+", mert "+s.replace(/^mert\s+/i,"")+". "+k}
+sel.onchange=function(){["b-m","b-e","b-s","b-k"].forEach(function(i){$(i).value=""});bh()};
+["b-m","b-e","b-s","b-k"].forEach(function(i){$(i).oninput=draw});
+$("b-ex").onclick=function(){var s=scn[sel.value];$("b-m").value=s.m;$("b-e").value=s.e;$("b-s").value=s.s;$("b-k").value=s.k;draw();$("b-fb").textContent="Minta. Írd át a saját szavaiddal!"};
+$("b-cp").onclick=function(){var t=$("b-out").textContent;var ok=function(){$("b-fb").textContent="Kimásolva."},no=function(){var r=document.createRange();r.selectNodeContents($("b-out"));var g=getSelection();g.removeAllRanges();g.addRange(r);$("b-fb").textContent="Jelöld ki és másold (Ctrl+C)."};
+  try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}};
+bh();
+
+/* ---------- haladás, lapozás ---------- */
+var secs=Array.prototype.slice.call(document.querySelectorAll("section.lesson"));
+var ids=secs.map(function(s){return s.id.replace("s-","")});
+var need={modell:["ord"],falak:["wall"],megf:["obs","obs2"],erz:["fe"],szuk:["need"],keres:["req","dem"],emp:["emp"]};
+var seen={},idx=0;
+function isDone(k){if(!seen[k])return false;var n=need[k];if(!n)return true;return n.every(function(i){return S[i]&&S[i].d===S[i].n})}
+function nav(){var h=$("steps");h.innerHTML="";secs.forEach(function(s,i){var b=el("button",isDone(ids[i])?"done":"",(i+1)+". "+s.dataset.title);
+  if(i===idx)b.setAttribute("aria-current","step");b.onclick=function(){go(i)};h.appendChild(b)});
+  var d=ids.filter(isDone).length;$("pg").style.width=Math.round(d/ids.length*100)+"%"}
+function go(i,noScroll){idx=Math.max(0,Math.min(secs.length-1,i));secs.forEach(function(s,j){s.hidden=j!==idx});seen[ids[idx]]=1;
+  try{history.replaceState(null,"","#"+ids[idx])}catch(e){location.hash=ids[idx]}
+  $("prev").disabled=idx===0;$("next").disabled=idx===secs.length-1;
+  if(ids[idx]==="ossz")final();nav();if(!noScroll)window.scrollTo({top:0})}
+function final(){var mx=F.getMX(),sc=F.getSC(),f=$("final");
+  var names={ord:"Négy lépés sorrend",wall:"Falak",obs:"Megfigyelés 1",obs2:"Megfigyelés 2",fe:"Érzés vagy vélemény",need:"Szükségletek",req:"Kérések",dem:"Kérés vagy követelés",emp:"Empátia"};
+  var rows=Object.keys(names).map(function(k){var s=S[k];return "<tr><td>"+names[k]+"</td><td>"+(s?s.g+" / "+s.n:"nem kezdted el")+"</td></tr>"}).join("");
+  var p=mx?Math.round(sc/mx*100):0;
+  f.innerHTML="<p class='res'>"+sc+" pont / "+mx+" ("+p+"%)</p><div class=scroll><table>"+rows+"</table></div><p class=note>A pontszám csak visszajelzés. A fontos az, hogy a valódi beszélgetéseidben ki merd próbálni.</p>"}
+window.__mark=function(){nav()};
+$("prev").onclick=function(){go(idx-1)};$("next").onclick=function(){go(idx+1)};
+$("tt").onclick=function(){var on=!document.body.classList.contains("t");document.body.classList.toggle("t",on);this.setAttribute("aria-pressed",on)};
+document.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(idx+1);if(e.key==="ArrowLeft")go(idx-1)});
+window.addEventListener("hashchange",function(){var i=ids.indexOf(location.hash.slice(1));if(i>-1&&i!==idx)go(i)});
+var st=ids.indexOf(location.hash.slice(1));go(st>-1?st:0,true);
+})();
+</script>
+
+</body></html>
